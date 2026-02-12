@@ -1,12 +1,12 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, Rocket, FileCheck, MessageSquare, Play } from "lucide-react";
 
 const steps = [
-  "Заполните форму заявки",
-  "Наша команда рассмотрит проект в течение 10 дней",
-  "Обсуждение деталей и формата поддержки",
-  "Запуск проекта с сопровождением фонда",
+  { icon: Send, title: "Подайте заявку", desc: "Заполните форму с описанием вашего проекта" },
+  { icon: FileCheck, title: "Экспертиза", desc: "Наша команда рассмотрит проект за 10 дней" },
+  { icon: MessageSquare, title: "Обсуждение", desc: "Детали и формат поддержки" },
+  { icon: Play, title: "Запуск", desc: "Старт проекта с сопровождением фонда" },
 ];
 
 const directionOptions = [
@@ -29,139 +29,149 @@ const Participants = () => {
   };
 
   return (
-    <section id="participants" className="py-24 bg-background">
-      <div className="container mx-auto px-4" ref={ref}>
+    <section id="participants" className="py-28 bg-warm relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,hsl(var(--gold)/0.08),transparent_50%)]" />
+
+      <div className="container mx-auto px-4 relative" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-16"
         >
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
-            Участникам и инициаторам
+          <div className="inline-flex items-center gap-2 rounded-full bg-coral/10 px-5 py-2 mb-6">
+            <Rocket className="text-coral" size={16} />
+            <span className="text-sm font-semibold text-coral">Для инициаторов проектов</span>
+          </div>
+          <h2 className="font-display text-4xl md:text-6xl font-bold text-foreground mb-4">
+            Подайте свой проект
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
             У вас есть идея, которая может изменить мир? Мы поможем реализовать её.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Left — info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.2 }}
-          >
-            <h3 className="font-display text-2xl font-bold text-foreground mb-6">
-              Какие проекты мы поддерживаем
-            </h3>
-            <ul className="space-y-3 text-muted-foreground mb-8">
-              <li>• Социальные и культурные инициативы</li>
-              <li>• Образовательные программы</li>
-              <li>• Проекты с измеримым социальным эффектом</li>
-              <li>• Межрегиональные и международные инициативы</li>
-            </ul>
-
-            <h3 className="font-display text-xl font-bold text-foreground mb-4">
-              Этапы отбора
-            </h3>
-            <div className="space-y-4">
-              {steps.map((step, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-sm font-bold text-primary">{i + 1}</span>
-                  </div>
-                  <span className="text-muted-foreground">{step}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right — form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.3 }}
-          >
-            {submitted ? (
-              <div className="rounded-xl bg-card p-10 shadow-card text-center">
-                <CheckCircle2 className="text-secondary mx-auto mb-4" size={48} />
-                <h3 className="font-display text-2xl font-bold text-foreground mb-2">
-                  Заявка отправлена!
-                </h3>
-                <p className="text-muted-foreground">
-                  Мы свяжемся с вами в течение 10 рабочих дней.
-                </p>
+        {/* Steps - horizontal timeline */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.2 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20 max-w-4xl mx-auto"
+        >
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.title}
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.3 + i * 0.1 }}
+              className="relative text-center"
+            >
+              {/* Connector line */}
+              {i < steps.length - 1 && (
+                <div className="hidden md:block absolute top-7 left-[60%] right-[-40%] h-0.5 bg-gradient-to-r from-primary/30 to-primary/10" />
+              )}
+              <div className="relative z-10 w-14 h-14 rounded-2xl bg-card border border-border shadow-card flex items-center justify-center mx-auto mb-3">
+                <step.icon className="text-primary" size={22} />
               </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="rounded-xl bg-card p-8 shadow-card space-y-5"
-              >
-                <h3 className="font-display text-xl font-bold text-foreground mb-2">
-                  Подать заявку
-                </h3>
+              <div className="font-display font-bold text-foreground text-sm mb-1">{step.title}</div>
+              <div className="text-xs text-muted-foreground">{step.desc}</div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.4 }}
+          className="max-w-2xl mx-auto"
+        >
+          {submitted ? (
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="rounded-3xl bg-card p-12 shadow-card text-center border border-border/50"
+            >
+              <div className="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-6">
+                <CheckCircle2 className="text-secondary" size={40} />
+              </div>
+              <h3 className="font-display text-3xl font-bold text-foreground mb-3">
+                Заявка отправлена!
+              </h3>
+              <p className="text-muted-foreground text-lg">
+                Мы свяжемся с вами в течение 10 рабочих дней.
+              </p>
+            </motion.div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-3xl bg-card p-8 md:p-10 shadow-card border border-border/50 space-y-5"
+            >
+              <h3 className="font-display text-2xl font-bold text-foreground mb-4 text-center">
+                Расскажите о проекте
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">Имя *</label>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Имя *</label>
                   <input
                     type="text"
                     required
                     maxLength={100}
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-full rounded-xl border border-input bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                     placeholder="Ваше имя"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">Email *</label>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Email *</label>
                   <input
                     type="email"
                     required
                     maxLength={255}
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-full rounded-xl border border-input bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                     placeholder="email@example.com"
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">Направление *</label>
-                  <select
-                    required
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                  >
-                    <option value="">Выберите направление</option>
-                    {directionOptions.map((d) => (
-                      <option key={d} value={d}>{d}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">Описание проекта *</label>
-                  <textarea
-                    required
-                    maxLength={2000}
-                    rows={4}
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
-                    placeholder="Расскажите о вашем проекте..."
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">Дополнительные материалы</label>
-                  <input
-                    type="url"
-                    maxLength={500}
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    placeholder="Ссылка на презентацию или документ"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:shadow-glow transition-all"
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-foreground mb-2">Направление *</label>
+                <select
+                  required
+                  className="w-full rounded-xl border border-input bg-background px-4 py-3.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                 >
-                  <Send size={16} />
-                  Отправить заявку
-                </button>
-              </form>
-            )}
-          </motion.div>
-        </div>
+                  <option value="">Выберите направление</option>
+                  {directionOptions.map((d) => (
+                    <option key={d} value={d}>{d}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-foreground mb-2">Описание проекта *</label>
+                <textarea
+                  required
+                  maxLength={2000}
+                  rows={4}
+                  className="w-full rounded-xl border border-input bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none"
+                  placeholder="Расскажите о вашем проекте..."
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-foreground mb-2">Дополнительные материалы</label>
+                <input
+                  type="url"
+                  maxLength={500}
+                  className="w-full rounded-xl border border-input bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+                  placeholder="Ссылка на презентацию или документ"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-accent px-6 py-4 text-base font-bold text-primary-foreground hover:shadow-glow hover:scale-[1.02] transition-all duration-300"
+              >
+                <Send size={18} />
+                Отправить заявку
+              </button>
+            </form>
+          )}
+        </motion.div>
       </div>
     </section>
   );
