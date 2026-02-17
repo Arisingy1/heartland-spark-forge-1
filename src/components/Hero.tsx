@@ -48,14 +48,14 @@ const Hero = () => {
               <span className="text-sm font-medium text-primary-foreground/90">Благотворительный фонд</span>
             </motion.div>
 
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-primary-foreground leading-[0.95] mb-8">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-5xl font-bold text-primary-foreground leading-[1.15] mb-8 uppercase">
               <motion.span
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.8 }}
                 className="block"
               >
-                Созидаем
+                Фонд поддержки
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 40 }}
@@ -64,7 +64,15 @@ const Hero = () => {
                 className="block text-gradient-primary"
                 style={{ WebkitTextFillColor: "transparent", backgroundImage: "var(--gradient-accent)" }}
               >
-                будущее
+                социально-культурных
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.8 }}
+                className="block"
+              >
+                инициатив
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 40 }}
@@ -72,7 +80,7 @@ const Hero = () => {
                 transition={{ delay: 0.6, duration: 0.8 }}
                 className="block text-gold"
               >
-                вместе
+                и бизнес проектов
               </motion.span>
             </h1>
 
@@ -89,27 +97,39 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1, duration: 0.6 }}
-              className="flex flex-wrap gap-4"
+              className="flex flex-col sm:flex-row gap-4"
             >
               <a
                 href="#partners"
-                className="group relative rounded-2xl bg-primary px-8 py-4 text-base font-bold text-primary-foreground overflow-hidden transition-all duration-500 hover:shadow-glow hover:scale-105"
+                className="group relative rounded-2xl bg-primary px-8 py-4 text-base font-bold text-primary-foreground overflow-hidden transition-all duration-500 hover:shadow-glow hover:scale-105 text-center"
               >
                 <span className="relative z-10">Поддержать фонд</span>
                 <div className="absolute inset-0 bg-gradient-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </a>
               <a
                 href="#partners"
-                className="rounded-2xl bg-secondary/90 backdrop-blur-sm px-8 py-4 text-base font-bold text-secondary-foreground hover:bg-secondary transition-all duration-300 hover:scale-105"
+                className="rounded-2xl bg-secondary/90 backdrop-blur-sm px-8 py-4 text-base font-bold text-secondary-foreground hover:bg-secondary transition-all duration-300 hover:scale-105 text-center"
               >
                 Стать партнёром
               </a>
               <a
                 href="#participants"
-                className="rounded-2xl border-2 border-primary-foreground/30 px-8 py-4 text-base font-bold text-primary-foreground hover:bg-primary-foreground/10 hover:border-primary-foreground/50 transition-all duration-300 hover:scale-105 backdrop-blur-sm"
+                className="rounded-2xl border-2 border-primary-foreground/30 px-8 py-4 text-base font-bold text-primary-foreground hover:bg-primary-foreground/10 hover:border-primary-foreground/50 transition-all duration-300 hover:scale-105 backdrop-blur-sm text-center"
               >
                 Подать проект
               </a>
+            </motion.div>
+
+            {/* Micro-trigger */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.3, duration: 0.6 }}
+              className="mt-6 flex flex-wrap items-center gap-3 text-sm text-primary-foreground/60"
+            >
+              <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-primary/70 inline-block"></span> Прозрачная поддержка</span>
+              <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-primary/70 inline-block"></span> Экспертный отбор</span>
+              <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-primary/70 inline-block"></span> Долгосрочный результат</span>
             </motion.div>
           </motion.div>
 
@@ -124,24 +144,24 @@ const Hero = () => {
               <div className="absolute -inset-4 bg-gradient-accent rounded-3xl blur-2xl opacity-20 animate-pulse" />
               <div className="relative bg-primary-foreground/10 backdrop-blur-xl rounded-3xl border border-primary-foreground/20 p-8 space-y-6">
                 <div className="text-center">
-                  <div className="font-display text-6xl font-bold text-gold mb-1">120+</div>
-                  <div className="text-sm text-primary-foreground/70">проектов реализовано</div>
+                  <div className="font-display text-6xl font-bold text-gold mb-1">9</div>
+                  <div className="text-sm text-primary-foreground/70">активных проектов</div>
                 </div>
                 <div className="h-px bg-primary-foreground/20" />
                 <div className="grid grid-cols-2 gap-4 text-center">
                   <div>
-                    <div className="font-display text-3xl font-bold text-primary-foreground">5K+</div>
+                    <div className="font-display text-3xl font-bold text-primary-foreground">15K+</div>
                     <div className="text-xs text-primary-foreground/60">участников</div>
                   </div>
                   <div>
-                    <div className="font-display text-3xl font-bold text-primary-foreground">15</div>
-                    <div className="text-xs text-primary-foreground/60">регионов</div>
+                    <div className="font-display text-3xl font-bold text-primary-foreground">25+</div>
+                    <div className="text-xs text-primary-foreground/60">регионов и стран</div>
                   </div>
                 </div>
                 <div className="h-px bg-primary-foreground/20" />
                 <div className="text-center">
-                  <div className="font-display text-3xl font-bold text-coral">50+</div>
-                  <div className="text-xs text-primary-foreground/60">событий в год</div>
+                  <div className="font-display text-3xl font-bold text-coral">120+</div>
+                  <div className="text-xs text-primary-foreground/60">партнёров и экспертов</div>
                 </div>
               </div>
             </div>
